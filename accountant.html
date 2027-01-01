@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://dinrotnbxisxxqlpefmd.supabase.co; base-uri 'none'; form-action 'none'">
   <title>Financial Records — MyWattle</title>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-24WP7Z35Y3"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-24WP7Z35Y3');</script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f4f4f5; color: #111827; min-height: 100vh; }
@@ -141,9 +142,15 @@
     return new Date(d).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' });
   }
 
-  function badgeHtml(status) {
+  // Everything from the records is shown as text, never run as part of the page
+  function esc(value) {
+    return String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function badgeHtml(value) {
+    const status = String(value || 'draft');
     const cls = { paid: 'badge-paid', sent: 'badge-sent', draft: 'badge-draft', cancelled: 'badge-cancelled' }[status] || 'badge-draft';
-    return `<span class="badge ${cls}">${status.charAt(0).toUpperCase() + status.slice(1)}</span>`;
+    return `<span class="badge ${cls}">${esc(status.charAt(0).toUpperCase() + status.slice(1))}</span>`;
   }
 
   async function load() {
@@ -152,7 +159,7 @@
     if (!token) { showError('No access token', 'This link is missing required information.'); return; }
 
     try {
-      const res = await fetch(`${SUPABASE_URL}/functions/v1/accountant-access?action=view&token=${token}`, {
+      const res = await fetch(`${SUPABASE_URL}/functions/v1/accountant-access?action=view&token=${encodeURIComponent(token)}`, {
         headers: { 'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRpbnJvdG5ieGlzeHhxbHBlZm1kIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MjI5MzE1MDgsImV4cCI6MjAzODUwNzUwOH0.9xivLI5tJMBnGxLCjpj5WwePUzLLm7DaAuAcv-VDXWY' }
       });
       const data = await res.json();
@@ -180,8 +187,8 @@
       // Invoices table
       document.getElementById('invoices-body').innerHTML = invoices.length ? invoices.map(inv => `
         <tr>
-          <td style="font-weight:500;">${inv.invoice_number || '—'}</td>
-          <td>${inv.participant ? inv.participant.first_name + ' ' + inv.participant.last_name : '—'}</td>
+          <td style="font-weight:500;">${esc(inv.invoice_number || '—')}</td>
+          <td>${esc(inv.participant ? [inv.participant.first_name, inv.participant.last_name].filter(Boolean).join(' ') : '—')}</td>
           <td>${fmtDate(inv.created_at)}</td>
           <td>${badgeHtml(inv.status)}</td>
           <td class="text-right mono">${fmt(inv.total_amount)}</td>
@@ -190,9 +197,9 @@
       // Expenses table
       document.getElementById('expenses-body').innerHTML = expenses.length ? expenses.map(exp => `
         <tr>
-          <td>${fmtDate(exp.date)}</td>
-          <td>${exp.description || '—'}</td>
-          <td>${exp.category || '—'}</td>
+          <td>${fmtDate(exp.expense_date || exp.date)}</td>
+          <td>${esc(exp.description || '—')}</td>
+          <td>${esc(exp.category || '—')}</td>
           <td class="text-right mono">${fmt(exp.amount)}</td>
         </tr>`).join('') : '<tr><td colspan="4" style="text-align:center;color:#9CA3AF;padding:32px;">No expenses</td></tr>';
 

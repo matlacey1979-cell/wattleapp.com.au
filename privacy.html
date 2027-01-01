@@ -36,10 +36,10 @@
 <div class="hero">
   <div class="hero-icon">🔒</div>
   <h1>Privacy Policy</h1>
-  <p>MyWattle collects only what you enter, stores it securely in Australia, and never sells it to anyone.</p>
+  <p>MyWattle stores your records in Australia and never sells them to anyone.</p>
 </div>
 
-<p class="updated">Last updated: 10 October 2026</p>
+<p class="updated">Last updated: 30 December 2026</p>
 
 <div class="content">
 
@@ -61,7 +61,10 @@
 • Improvement log entries — notes you record about your practice
 • Health and care records — medication logs, personal care checklists, food and hydration records, and incident notes you enter as part of your shift documentation
 
-We do not collect data in the background, track your location, or access your contacts, camera, or microphone except when you explicitly use those features within the app.</p>
+• Sign-in details — your email address, and your name if Apple or Google shares it when you sign in
+• Basic usage records — when the app is opened and a few actions such as logging a shift, so we can fix problems and improve the app
+
+We do not collect data in the background, track your location or access your contacts. The camera, photos and microphone are only used when you choose a feature that needs them.</p>
   </div>
 
   <div class="section">
@@ -70,7 +73,8 @@ We do not collect data in the background, track your location, or access your co
 
 We handle this information as follows:
 
-• It is stored solely within your account and is never accessed by MyWattle staff or shared with any third party except as described in section 6
+• It is stored within your account. Other users cannot access it, and we do not look at it unless we need to fix a problem you have asked us about or to protect the service, or the law requires it.
+• It is only shared with the services listed in section 6, to provide the features you use
 • It is used only to provide the features of the app — displaying your records, generating reports, and supporting your compliance obligations
 • It is encrypted in transit and at rest
 
@@ -85,33 +89,43 @@ MyWattle is a record-keeping tool, not clinical software. It does not provide me
 • Generating PDF reports and audit packs
 • Sending emails you compose via the app (invoices, cert cards)
 • Calculating hours worked and amounts owed
+• Keeping the app working and improving it, using the usage records above
 
 We do not use your information for advertising, profiling, or any purpose unrelated to the operation of MyWattle.</p>
   </div>
 
   <div class="section">
-    <h2>4. AI dictation and audio</h2>
-    <p>When you use the AI Shift Notes feature, your audio recording is sent securely to OpenAI's API for transcription and note generation. The audio is processed in real time and is not stored by OpenAI after processing, in accordance with OpenAI's data usage policies for API customers.
+    <h2>4. AI features and audio</h2>
+    <p>AI Shift Notes: your recording, the participant's name and the support category are sent to OpenAI, which turns the recording into text and drafts the note. OpenAI does not keep the recording. It may keep the text for up to 30 days to check for misuse, and does not use it to train its models.
 
-The resulting text notes are stored only within your MyWattle account. You may choose not to use this feature at any time.</p>
+Billing Assistant: what you type is sent to Anthropic, which writes the answer. Please do not include participants' names or personal details.
+
+The small microphone button uses your phone's own speech-to-text, so Apple or Google may process what you say.
+
+These features are optional. Only use AI Shift Notes where the person you support, or their representative, is comfortable with it. Only what you save is kept in your MyWattle account.</p>
   </div>
 
   <div class="section">
     <h2>5. Data storage and security</h2>
     <p>Your data is stored on Supabase servers located in Australia. Supabase is SOC 2 Type II certified and uses industry-standard encryption in transit (TLS) and at rest.
 
-Access to your data is protected by your login credentials and, if enabled, Face ID / Touch ID biometric authentication. Each user's data is isolated using row-level security policies — no other user can access your records.</p>
+Access to your data is protected by your sign-in and, where your phone supports it, Face ID, Touch ID or fingerprint unlock. Each user's data is isolated using row-level security policies — no other user can access your records.</p>
   </div>
 
   <div class="section">
     <h2>6. Data sharing</h2>
-    <p>We do not sell, rent, or share your personal information with third parties, except:
+    <p>We do not sell or rent your personal information. We use these companies to run MyWattle, and they receive what they need to do their job:
+• Supabase — database, file storage and sign-in (your data is stored in Australia)
+• OpenAI — AI Shift Notes, when you use them
+• Anthropic — the Billing Assistant, when you use it
+• Resend — sends emails from MyWattle, such as password resets and payment receipts
+• RevenueCat — manages subscriptions, using an account ID and what you have bought
+• Apple and Google — sign-in, payments and speech-to-text, under their own privacy policies
+• Expo — delivers app updates and notifications
+• Sentry — crash reports, to help us fix faults
+• Google Analytics — counts visits to our website
 
-• Supabase — our database and storage provider, acting as a data processor
-• OpenAI — for AI dictation processing only, when you use that feature
-• Apple / Google — standard app analytics (crash reports) if you have opted in via device settings
-
-All third-party providers are contractually bound to protect your data and may not use it for their own purposes.</p>
+Many of these companies are based in the United States, so information they handle may be processed outside Australia. We may also disclose information where the law requires it.</p>
   </div>
 
   <div class="section">
@@ -126,11 +140,17 @@ All third-party providers are contractually bound to protect your data and may n
 To exercise any of these rights, contact us at privacy@wattleapp.com.au. We will respond within 30 days.</p>
   </div>
 
-  <div class="section">
-    <h2>8. Data retention</h2>
-    <p>Your data is retained for as long as your account is active. If you request account deletion, all your data will be permanently removed from our systems within 30 days.
+  <div class="section" id="delete">
+    <h2>8. Keeping and deleting your data</h2>
+    <p>Your data is kept while your account is active.
 
-You may export your data at any time using the Audit pack feature before requesting deletion.</p>
+To delete your account and everything in it:
+• In the app (version 1.2.6 or later): on the Home screen tap the circle with your initial, scroll to the bottom and tap Delete account
+• Or email privacy@wattleapp.com.au from the address you sign in with, and we will delete it for you
+
+Deletion is permanent. Any copies in our backups are gone within 30 days. Apple, Google and our subscription provider keep their own records of purchases. Deleting your account does not cancel a subscription, so cancel it in the App Store or Google Play as well.
+
+You may export your data using the Audit pack feature before deleting.</p>
   </div>
 
   <div class="section">
@@ -139,7 +159,7 @@ You may export your data at any time using the Audit pack feature before request
 
 The legal responsibility for collecting, holding, and using participant information rests with the worker, consistent with their obligations under the NDIS Practice Standards, the Aged Care Quality Standards, the Privacy Act 1988, and any relevant registration or employment requirements.
 
-MyWattle does not independently collect, use, or share participant information. That data is stored solely within the worker's account and is not accessible to MyWattle staff or any other user.
+MyWattle does not independently collect, use, or share participant information. That data is stored within the worker's account. Other users cannot access it, and we do not look at it unless we need to fix a problem you have asked us about or to protect the service, or the law requires it.
 
 Workers are required to ensure they have obtained appropriate consent from a participant (or their guardian or authorised representative) before storing that participant's personal or health information in MyWattle. MyWattle's terms of service make clear that the worker bears this obligation — not the platform.</p>
   </div>
